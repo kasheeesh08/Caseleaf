@@ -1,0 +1,4 @@
+Case ID: CL-1042
+Contact preference: Phone
+Consent recorded: Yes
+Preferred contact window: Afternoons
