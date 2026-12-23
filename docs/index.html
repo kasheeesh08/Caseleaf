@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore two synthetic referral packets. Check a source, add a sample intake form and review a coverage conflict in Caseleaf.">
+<title>Caseleaf | Interactive referral demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153531;--pine:#103e36;--green:#07634f;--fine:#d8e4de;--muted:#526e66;--mint:#dff3e8}
+body{margin:0;background:#f4f7f3;color:var(--ink);font:15px/1.55 system-ui,sans-serif}
+button,a,select{font:inherit;cursor:pointer;color:var(--green);font-weight:600}
+button,select{border:1px solid #cbdcd4;background:white;border-radius:10px;padding:10px 15px}
+button:hover,select:hover{background:#f1faf5;border-color:#79b19f}
+:focus-visible{outline:3px solid #da922b;outline-offset:3px}
+a{text-underline-offset:4px}
+header{background:#0e352f;color:white}
+.wrap{max-width:1140px;padding:0 24px;margin:auto}
+.bar,.row,.pills,.brand,.case,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar,.row,.foot{justify-content:space-between}
+.bar{padding-block:19px}
+.brand{font-size:23px;font-weight:700;letter-spacing:-1px}
+header a{color:#eafff4;font-size:14px}
+header small{border:1px solid #558175;border-radius:20px;padding:4px 10px;color:#b9ebd4;font-weight:500;font-size:12px;letter-spacing:0}
+.intro{padding:34px 0 22px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.12;letter-spacing:-.045em}
+.intro p{margin-top:10px;color:var(--muted);max-width:66ch}
+h2{font-size:22px;letter-spacing:-.035em} h3{font-size:16px;letter-spacing:-.02em}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:20px;align-items:start}
+article,aside{border-radius:18px;box-shadow:0 3px 10px #162d2505;border:1px solid var(--fine);background:white;min-width:0}
+.pad{padding:23px}
+.case{margin:0 0 18px}
+.case select{flex:1;min-width:0;width:100%;background:#fff}
+.case button{background:transparent}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;border-radius:20px;background:var(--mint);color:#125b45;padding:5px 11px;font-weight:650}
+.warn{color:#854b07;background:#fff0d6}.risk{color:#973c2e;background:#ffeae3}
+small,.muted,footer{color:var(--muted);font-size:13px}
+.track{background:#e7eee9;height:6px;border-radius:10px;margin:14px 0 5px;overflow:hidden}
+.track div{background:#14826a;height:100%}
+.tabs{display:flex;gap:15px;margin:0 22px;border-bottom:1px solid var(--fine);flex-wrap:wrap}
+.tabs button{font-size:14px;background:none;border:0;border-radius:0;padding:10px 2px;color:#526a64;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{border-color:#08775c;color:#075343}
+.file{display:grid;grid-template-columns:38px 1fr auto;gap:12px;align-items:center;padding:16px 0;border-bottom:1px solid #e8efea}
+.file:last-child{border:0}
+.file strong,.file small{display:block}
+.icon{background:#eef6f1;border-radius:9px;display:grid;place-items:center;height:40px;color:#206452;font-size:13px;font-weight:650}
+.file button,.source{font-size:13px;padding:8px 12px}
+.source{display:block;width:100%;margin-top:10px;text-align:left;background:#f3f9f6}
+.source small{display:block;font-weight:450}
+.primary,.primary:hover{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#054a3b}
+.next{border-top:1px solid var(--fine);background:#f0f8f3;border-radius:0 0 18px 18px}
+.next p,.blurb{font-size:14px;color:#395f53;margin:7px 0 15px}
+.eyebrow{font-size:11px;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:5px}
+.pills{gap:7px;margin:16px 0}
+.pills button{font-size:13px;padding:8px 12px;border-radius:22px}
+.pills button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+.answer{border-top:1px solid var(--fine);padding-top:18px}
+.answer p{font-size:16px;line-height:1.55;margin:10px 0;font-weight:550}
+aside .muted{margin:6px 0}
+.foot{border-top:1px solid var(--fine);margin:26px 0;padding:18px 0}
+dialog{width:min(92%,560px);border:0;border-radius:16px;color:var(--ink);padding:24px}
+dialog::backdrop{background:#06282099}
+ol{padding-left:24px}
+li{margin:12px 0;padding-left:5px}
+ol.lines{font:14px/1.7 monospace;overflow-wrap:anywhere}
+.lines li{padding:5px;margin:0}
+.hit{background:#fff0bb}
+#status{margin-top:8px;font-size:13px;color:var(--green)}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding-inline:16px}.intro{padding-top:24px}.pad{padding:17px}.brand{font-size:20px}.tabs{margin:0 15px;gap:12px}.file{grid-template-columns:1fr auto}.icon{display:none}.case label{width:100%}.case button{padding-inline:9px}.case select{font-size:14px}.bar{gap:8px}.brand{gap:7px}.bar a{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#acf0cc"/><path d="M9 23Q5 8 27 7Q29 29 13 26L23 12Q13 18 9 23Z" fill="#09654e"/></svg>Caseleaf <small>Interactive demo</small></div><a href="https://github.com/kasheeesh08/Caseleaf">GitHub ↗</a></div></header>
+<main class="wrap">
+<div class="intro"><h1>Is this referral ready?</h1><p>Check a packet, follow an answer to its source, then try the second case to see what happens when two plans disagree.</p></div>
+<div class="case"><label for="case">Synthetic case</label><select id="case"><option value="0">Kashish · Missing intake</option><option value="1">Aarohi Sharma · Conflicting plans</option></select><button id="reset">Reset demo</button></div>
+<div class="grid">
+<article><div class="pad" id="summary"></div>
+<div class="tabs" id="tabs" role="group" aria-label="Workspace view"><button data-tab="0">Documents</button><button data-tab="1">Case agent</button><button data-tab="2">History</button></div>
+<div class="pad" id="panel"></div><div class="pad next" id="next"></div>
+</article>
+<aside class="pad"><div class="eyebrow">Evidence review</div><h2>Case assistant</h2><p class="muted">Choose a sample question. Open a source to see the exact line behind the answer.</p>
+<div class="pills" id="questions" role="group" aria-label="Sample questions"></div>
+<div class="answer" id="answer" aria-live="polite"></div></aside>
+</div>
+<div role="status" id="status"></div>
+<footer class="foot"><span>Simulated workflow · Synthetic records only · Changes reset on reload</span><a href="https://github.com/kasheeesh08/Caseleaf#run-the-full-app">Run the full app ↗</a></footer>
+<p class="muted" style="margin-bottom:32px">This browser demo uses built-in examples. File uploads, OCR, database storage and local model inference are available in the Python application.</p>
+</main>
+<dialog id="source"><div class="row"><h2 id="title"></h2><button autofocus onclick="this.closest('dialog').close()">Close</button></div><p id="ref" class="muted"></p><ol class="lines" id="lines"></ol></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const data=[
+ {name:'Kashish',id:'CL-1042',docs:[['Referral','Destination: Cedar Clinic','Requested service: Initial consultation','Referring office: Willow Practice','Referral date: 08 Dec 2026'],['Coverage','Plan: Harbor Plus']]},
+ {name:'Aarohi Sharma',id:'CL-AA45B2',docs:[['Referral','Destination: Rosewood Medical Centre','Requested service: Follow-up visit','Referring office: Greenfield Practice','Referral date: 15 Dec 2026'],['Coverage A','Plan: Horizon Gold'],['Coverage B','Plan: Silver Shield'],['Intake','Contact preference: Email','Consent recorded: Yes']]}]
+let current=0,tab=0,q=0,added=false,reviewed=false
+function model(){
+ const c=data[current],docs=c.docs.slice()
+ if(!current&&added)docs.push(['Intake','Contact preference: Email','Consent recorded: Yes'])
+ const conflict=current===1,missing=!current&&!added
+ const action=conflict?'Confirm the active plan with a reviewer before handoff.':missing?'Request the intake form before handoff.':'All required forms are present. A reviewer still needs to decide whether to proceed.'
+ const qa=[
+ ['Which clinic?', 'Verified answer','The referral lists '+docs[0][1].slice(13)+' as the destination.',[[0,2]]],
+ ['Insurance plan?',conflict?'Conflicting information':'Verified answer',conflict?'The coverage forms disagree. Horizon Gold and Silver Shield are both on file. Neither can be confirmed as current.':'The coverage plan is Harbor Plus.',conflict?[[1,2],[2,2]]:[[1,2]]],
+ ['Appointment date?','Could not verify','No appointment date is recorded. The referral date is not a scheduled visit.',[]],
+ ['What’s missing?',conflict?'Review needed':missing?'Missing form':'Checklist complete',conflict?'No form is missing. The coverage plan still needs review.':missing?'The referral and coverage forms are present. The intake form is missing.':'Referral, coverage and intake are all present.',conflict?[[1,2],[2,2]]:[]],
+ ['Who referred?', 'Verified answer',docs[0][3].slice(18)+' is the referring office.',[[0,4]]]]
+ return {c,docs,conflict,missing,action,qa}
+}
+function render(){
+ const {c,docs,conflict,missing,action,qa}=model()
+ $('case').value=String(current)
+ const count=missing||conflict?2:3
+ $('summary').innerHTML='<div class="row"><div><h2>'+c.name+'</h2><small>'+c.id+' · Referral packet</small></div><span class="tag '+(conflict?'risk':missing?'warn':'')+'">'+(conflict?'Plan conflict':missing?'Needs attention':'Forms complete')+'</span></div><div class="track"><div style="width:'+count/3*100+'%"></div></div><small>'+count+' of 3 form categories complete</small>'
+ for(const b of $('tabs').children)b.setAttribute('aria-pressed',String(+b.dataset.tab===tab))
+ let rows=docs.map((d,i)=>'<div class="file"><span class="icon">0'+(i+1)+'</span><div><strong>'+d[0]+' form</strong><small>'+(conflict&&[1,2].includes(i)?d[1]+' · Review':'Present · 1 page')+'</small></div><button data-doc="'+i+'" aria-label="View '+d[0]+' form">View ↗</button></div>').join('')
+ if(missing)rows+='<div class="file"><span class="icon">03</span><div><strong>Intake form</strong><small>Required before handoff</small></div><span class="tag warn">Missing</span></div>'
+ const events=['Referral and coverage records loaded.']
+ if(conflict)events.push('Intake form present. Two different coverage plans detected.')
+ if(!current&&added)events.push('Sample intake added. All three forms are present.')
+ if(conflict&&reviewed)events.push('Coverage conflict flagged for human review. Neither plan was selected.')
+ $('panel').innerHTML=[rows,'<h3>Recommended action</h3><p class="blurb">'+(conflict?"Two coverage documents list different plans.":missing?"The intake form is missing.":"The packet contains all three required forms.")+'</p><p class="muted">The demo records review steps locally. It cannot contact a provider or close a case.</p>','<h3>Session history</h3><ol>'+events.map(x=>'<li>'+x+'</li>').join('')+'</ol>'][tab]
+ $('next').innerHTML='<div class="eyebrow">'+(tab===1?'Simulated decision':'Next step')+'</div><p class="blurb">'+(conflict&&reviewed?'Flagged for review. The plan conflict remains open.':action)+'</p><button class="primary" id="act">'+(missing?'Add sample intake':conflict&&!reviewed?'Flag for human review':conflict?'Return to first case':'Try conflicting plans')+' →</button>'
+ $('questions').innerHTML=qa.map((a,i)=>'<button data-q="'+i+'" aria-pressed="'+(q===i)+'">'+a[0]+'</button>').join('')
+ const [,label,answer,refs]=qa[q]
+ $('answer').innerHTML='<span class="tag '+(label.startsWith('Conflicting')?'risk':label==='Verified answer'||label==='Checklist complete'?'':'warn')+'">'+label+'</span><p>'+answer+'</p>'+refs.map(([i,n])=>'<button class="source" data-doc="'+i+'" data-line="'+n+'">'+docs[i][n-1]+' ↗<small>'+docs[i][0]+' · Page 1, line '+n+'</small></button>').join('')
+}
+function choose(i){current=i;tab=0;q=i?1:0;render();$('status').textContent=data[i].name+' selected.'}
+$('case').onchange=e=>choose(+e.target.value)
+$('reset').onclick=()=>{added=reviewed=false;choose(0);$('status').textContent='Demo reset.'}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const d=b.dataset
+ if(d.tab!==undefined){tab=+d.tab;render()}
+ if(d.q!==undefined){q=+d.q;render();$('questions').children[q].focus({preventScroll:true})}
+ if(d.doc!==undefined){
+ const {c,docs}=model(),doc=docs[+d.doc]
+ $('title').textContent=doc[0]+' form';$('ref').textContent=c.id+' · Synthetic excerpt · Page 1'
+ $('lines').innerHTML=['Case ID: '+c.id,...doc.slice(1)].map((line,i)=>'<li class="'+(i+1===+d.line?'hit':'')+'">'+line+'</li>').join('')
+ $('source').showModal()
+ }
+ if(b.id==='act'){
+ if(!current&&!added){added=true;q=3;$('status').textContent='Sample intake added. Three forms are present.'}
+ else if(current&&!reviewed){reviewed=true;tab=2;$('status').textContent='Flagged for review. No information was sent.'}
+ else choose(1-current)
+ render();$('act').focus({preventScroll:true})
+ }
+})
+render()
+</script>
+</body></html>
