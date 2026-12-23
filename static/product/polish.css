@@ -1,0 +1,101 @@
+.polish .metric { position: relative; width: 100%; min-width: 0; text-align: left; }
+.polish .metric > svg { position: absolute; inset: auto 12px 13px auto; }
+.polish .metric:hover { border-color: #087657; background: #f1faf5; }
+.polish .metric-attention { border-color: #d9bf8c; background: #fcf7eb; }
+.polish .metric-attention > span, .polish .metric-attention svg { color: #74460e; }
+.polish .product-table .stack, .polish .case-label, .polish .document-row .stack { overflow-wrap: anywhere; }
+.polish .sample-files { background: #edf6f1; border-radius: 8px; margin-top: 16px; padding: 10px 12px; font-size: 13px; }
+.polish .sample-files b { display: block; margin-bottom: 3px; }
+.polish .sample-files a { display: inline-flex; padding: 4px 1px; }
+.polish #toast:not(:empty) { bottom: auto; top: 12px; right: 12px; max-width: min(440px, calc(100% - 24px)); pointer-events: none; }
+
+.polish .chat-help { padding: 9px 19px; border-bottom: 1px solid var(--b); font-size: 13px; }
+.polish .chat-help dl, .polish .answer-technical dl { margin: 8px 0 0; }
+.polish .chat-help dl div, .polish .answer-technical dl div { display: flex; flex-wrap: wrap; gap: 3px 8px; }
+.polish .chat-help dt, .polish .answer-technical dt { font-weight: 650; }
+.polish .chat-help dd, .polish .answer-technical dd { margin: 0; color: var(--muted); }
+.polish .chat-thread { min-height: 160px; max-height: clamp(175px, calc(100dvh - 340px), 650px); scrollbar-gutter: stable; }
+.polish .chat-panel { overflow: clip; }
+.polish .chat-panel:has(.chat-message) .chat-composer { position: sticky; bottom: 0; z-index: 2; background: white; }
+.polish .chat-starter { max-width: 510px; justify-self: center; align-self: center; padding: 12px 5px; text-align: center; }
+.polish .chat-starter > span { display: inline-flex; color: #087657; background: #e6f5ec; border-radius: 10px; padding: 8px; margin-bottom: 7px; }
+.polish .chat-starter h3 { margin: 0 0 5px; }
+.polish .chat-starter p, .polish .chat-session { color: var(--muted); }
+.polish .chat-session { display: block; margin-top: 8px; }
+.polish .user-message { color: #103e33; font-weight: 600; }
+.polish .answer-message { box-shadow: 0 2px 4px #193f3010; }
+.polish .answer-technical { margin-top: 6px; font-size: 12px; }
+.polish .chat-composer form input { min-width: 0; }
+
+.polish .agent-section { min-width: 0; padding: 15px; border: 1px solid var(--b); border-radius: 9px; margin: 0 0 12px; overflow-wrap: anywhere; }
+.polish .agent-section h3 { margin: 0 0 8px; }
+.polish .agent-section h4 { margin: 10px 0 4px; }
+.polish .agent-section p { margin: 4px 0 8px; }
+.polish .agent-section p:last-child { margin-bottom: 0; }
+.polish .agent-recommendation { background: #edf7f1; border-left: 4px solid #087657; }
+.polish .agent-recommendation > strong { display: block; font-size: 17px; }
+.polish .agent-review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.polish .agent-citations .hit { margin: 4px 0; width: 100%; overflow-wrap: anywhere; }
+.polish .agent-draft label, .polish .agent-decision label { display: block; margin: 5px 0; font-weight: 620; }
+.polish .agent-draft textarea, .polish .agent-decision textarea { width: 100%; resize: vertical; }
+.polish .agent-draft .button-row, .polish .agent-decision .button-row { margin-top: 8px; }
+.polish .agent-decision [data-decision="reject"] { color: #992c2a; border-color: #d7aaa7; }
+.polish .agent-decision [data-decision="reject"]:hover { background: #fff0ef; }
+.polish .agent-problem, .polish .agent-outcome { padding: 9px 12px; border-radius: 7px; background: #fcf3e3; }
+.polish .agent-outcome { background: #e8f5ed; }
+.polish .connected-timeline { padding: 0 0 0 12px; margin: 12px 0 0; list-style: none; }
+.polish .connected-timeline > li { position: relative; padding: 0 0 13px 17px; margin-left: 4px; border-left: 2px solid #c7dfd2; }
+.polish .connected-timeline > li::before { content: ""; position: absolute; left: -6px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: #087657; }
+.polish .connected-timeline .step-status { display: inline-block; margin-left: 8px; padding: 2px 6px; border-radius: 9px; background: #e8f5ed; color: #164a38; font-size: 12px; }
+.polish .step-status[data-outcome="fallback"], .polish .step-status[data-outcome="failed"] { background: #fcf3e3; color: #74460e; }
+
+.polish .evaluation-overview { background: #ecf6f0; padding: 12px 15px; border-radius: 8px; margin: 14px 0; }
+.polish .evaluation-overview h2, .polish .chart-box h2 { margin-top: 0; }
+.polish .evaluation-overview p { margin-bottom: 0; }
+.polish .performance-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.polish .chart-box { border: 1px solid var(--b); padding: 13px; border-radius: 8px; min-width: 0; }
+.polish .quality-group { margin-top: 10px; }
+.polish .quality-group h3 { font-size: 13px; margin: 0 0 4px; }
+.polish .quality-group small { font-weight: 500; color: var(--muted); }
+.polish .quality-series { display: grid; grid-template-columns: minmax(74px, 1fr) minmax(32px, 1.7fr) minmax(60px, auto); gap: 7px; align-items: center; min-height: 24px; font-size: 12px; }
+.polish .quality-series > strong { text-align: right; }
+.polish .quality-track { overflow: hidden; height: 12px; border-radius: 3px; background: #e5eee9; }
+.polish .quality-track i { display: block; height: 100%; background: #087657; }
+.polish .quality-track i.comparison { background: #456981; }
+.polish .evaluation-extra { margin-top: 9px; }
+.polish .comparison-notice { border-left: 3px solid #976618; padding-left: 8px; }
+.polish [data-stats] .scroll { position: relative; }
+
+.polish .version-selectors { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; align-items: end; }
+.polish .version-selectors label { display: grid; gap: 6px; margin: 0; }
+.polish .version-selectors select { width: 100%; margin: 0; }
+.polish .diff-summary { grid-column: 1 / -1; margin: 0; padding: 7px 10px; background: #edf6f1; border-radius: 6px; font-weight: 650; }
+.polish .diff-lines { padding: 0; list-style: none; font-family: ui-monospace, monospace; font-size: 12px; }
+.polish .diff-lines li { display: grid; grid-template-columns: 36px minmax(0, 1fr); min-height: 27px; padding: 4px; overflow-wrap: anywhere; border-radius: 3px; }
+.polish .diff-number { color: var(--muted); text-align: right; padding-right: 9px; }
+.polish .diff-lines b { display: block; font-family: Inter, sans-serif; }
+.polish .diff-added, .polish .diff-added mark { background: #e0f3e7; color: #155435; }
+.polish .diff-removed, .polish .diff-removed mark { background: #fbe7e7; color: #842929; }
+.polish .diff-modified, .polish .diff-modified mark { background: #fcf0d3; color: #663e07; }
+.polish .workspace-scroll-hint { display: none; }
+
+@media (max-width: 560px) {
+  .polish .workspace-scroll-hint { display: block; text-align: right; color: var(--muted); font-size: 11px; margin-bottom: 3px; }
+}
+
+@media (max-width: 760px) {
+  .polish main { transition: none; }
+  .polish .workspace-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding: 3px; scroll-padding-inline: 3px; }
+  .polish .workspace-tabs button { flex: 0 0 auto; white-space: nowrap; min-height: 44px; }
+  .polish .chat-header, .polish .chat-composer { padding: 10px 12px; }
+  .polish .chat-thread { padding: 10px 12px; max-height: clamp(135px, calc(100dvh - 470px), 400px); }
+  .polish .chat-thread:has(.chat-starter) { min-height: 126px; max-height: none; }
+  .polish .chat-starter { padding-block: 4px; }
+  .polish .chat-starter > span { padding: 6px; margin-bottom: 3px; }
+  .polish .chat-help { padding-block: 6px; }
+  .polish .chat-composer .chip, .polish .chat-composer button, .polish .sample-files a { min-height: 40px; }
+  .polish .sample-files a { align-items: center; }
+  .polish .agent-review-grid, .polish .performance-charts, .polish .version-selectors { grid-template-columns: minmax(0, 1fr); }
+  .polish .agent-decision button, .polish .document-row button, .polish .version-selectors button { min-height: 44px; }
+  .polish .diff-gap { display: none !important; }
+}
